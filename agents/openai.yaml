@@ -1,0 +1,4 @@
+interface:
+  display_name: "Auto Profiling"
+  short_description: "直接部署持续 CPU 采集并分析历史故障"
+  default_prompt: "使用 $auto-profiling-skill 在目标 Linux 上直接部署持续 CPU Profiling，或分析指定事故时间并把报告保存到当前工作区。"

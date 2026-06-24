@@ -1,0 +1,7 @@
+/autoprof
+/autoprof-report-*/
+/incident-*/
+*.perf.data
+*.perf.tmp
+*.test
+.DS_Store

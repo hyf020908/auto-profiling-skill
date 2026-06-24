@@ -1,0 +1,28 @@
+[Unit]
+Description=Continuous CPU profiling collector
+Documentation=https://github.com/example/autoprof
+After=local-fs.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/autoprof daemon --data-dir /var/lib/autoprof --interval 60s --frequency 99 --retention 168h --max-disk 20GiB
+Restart=always
+RestartSec=5s
+User=root
+Group=autoprof
+UMask=0027
+RuntimeDirectory=autoprof
+StateDirectory=autoprof
+ReadWritePaths=/var/lib/autoprof
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX
+CapabilityBoundingSet=CAP_PERFMON CAP_SYS_PTRACE CAP_SYS_ADMIN
+AmbientCapabilities=CAP_PERFMON CAP_SYS_PTRACE CAP_SYS_ADMIN
+
+[Install]
+WantedBy=multi-user.target
